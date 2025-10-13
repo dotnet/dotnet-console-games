@@ -283,6 +283,16 @@
 			"stopAtEntry": false,
 		},
 		{
+			"name": "Pipes",
+			"type": "coreclr",
+			"request": "launch",
+			"preLaunchTask": "Build Pipes",
+			"program": "${workspaceFolder}/Projects/Pipes/bin/Debug/Pipes.dll",
+			"cwd": "${workspaceFolder}/Projects/Pipes/bin/Debug",
+			"console": "externalTerminal",
+			"stopAtEntry": false,
+		},
+		{
 			"name": "Pong",
 			"type": "coreclr",
 			"request": "launch",

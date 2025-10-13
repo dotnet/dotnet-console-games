@@ -172,6 +172,19 @@
             "problemMatcher": "$msCompile",
         },
         {
+            "label": "Build Pipes",
+            "command": "dotnet",
+            "type": "process",
+            "args":
+            [
+                "build",
+                "${workspaceFolder}/Projects/Pipes/Pipes.csproj",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary",
+            ],
+            "problemMatcher": "$msCompile",
+        },
+        {
             "label": "Build Pong",
             "command": "dotnet",
             "type": "process",
