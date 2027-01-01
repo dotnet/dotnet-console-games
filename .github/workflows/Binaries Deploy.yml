@@ -32,8 +32,6 @@ jobs:
     - name: CODEOWNERS
       run: echo "* @ZacharyPatten" > bin/CODEOWNERS
     - name: push to binaries branch
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         cd bin
         git init --initial-branch=binaries
@@ -41,4 +39,4 @@ jobs:
         git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
         git add .
         git commit -m 'deploy to binaries branch'
-        git push --force "https://x-access-token:${{ GH_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" binaries:binaries
+        git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" binaries:binaries

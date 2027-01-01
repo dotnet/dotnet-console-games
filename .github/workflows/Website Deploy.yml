@@ -36,8 +36,6 @@ jobs:
     - name: CODEOWNERS
       run: echo "* @ZacharyPatten" > Projects/Website/bin/Release/publish/wwwroot/CODEOWNERS
     - name: push to github-pages branch
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         cd Projects/Website/bin/Release/publish/wwwroot
         git init --initial-branch=github-pages
@@ -45,4 +43,4 @@ jobs:
         git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
         git add .
         git commit -m 'deploy to github-pages branch'
-        git push --force "https://x-access-token:${{ GH_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" github-pages:github-pages
+        git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" github-pages:github-pages
