@@ -1,5 +1,3 @@
-﻿@import url('open-iconic/font/css/open-iconic-bootstrap.min.css');
-
 html, body {
 	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
@@ -14,15 +12,13 @@ a, .btn-link {
 
 .btn-primary {
 	color: #fff;
-	background-color: #131517 !important;
-	border-color: #000;
-	margin-bottom: .3rem;
+	background-color: #1b6ec2;
+	border-color: #1861ac;
 }
 
-	.btn-primary:hover {
-		background-color: #24292e !important;
-		border-color: #000;
-	}
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+	box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
 
 .content {
 	padding-top: 1.1rem;
@@ -41,9 +37,11 @@ a, .btn-link {
 }
 
 #blazor-error-ui {
+	color-scheme: light only;
 	background: lightyellow;
 	bottom: 0;
 	box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+	box-sizing: border-box;
 	display: none;
 	left: 0;
 	padding: 0.6rem 1.25rem 0.7rem 1.25rem;
@@ -67,6 +65,67 @@ a, .btn-link {
 
 	.blazor-error-boundary::after {
 		content: "An error has occurred."
+	}
+
+.loading-progress {
+	position: absolute;
+	display: block;
+	width: 8rem;
+	height: 8rem;
+	inset: 20vh 0 auto 0;
+	margin: 0 auto 0 auto;
+}
+
+	.loading-progress circle {
+		fill: none;
+		stroke: #e0e0e0;
+		stroke-width: 0.6rem;
+		transform-origin: 50% 50%;
+		transform: rotate(-90deg);
+	}
+
+		.loading-progress circle:last-child {
+			stroke: #1b6ec2;
+			stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+			transition: stroke-dasharray 0.05s ease-in-out;
+		}
+
+.loading-progress-text {
+	position: absolute;
+	text-align: center;
+	font-weight: bold;
+	inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+}
+
+	.loading-progress-text:after {
+		content: var(--blazor-load-percentage-text, "Loading");
+	}
+
+code {
+	color: #c02d76;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+	color: var(--bs-secondary-color);
+	text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+	text-align: start;
+}
+
+/* start of customization */
+
+.btn-primary {
+	color: #fff;
+	background-color: #131517 !important;
+	border-color: #000;
+	margin-bottom: .3rem;
+}
+
+	.btn-primary:hover {
+		background-color: #24292e !important;
+		border-color: #000;
 	}
 
 .octicon {
@@ -100,7 +159,6 @@ a, .btn-link {
 	background-image: none !important;
 	background-color: #24292e !important;
 	color: hsla(0,0%,100%,.7) !important;
-	overflow-y: scroll;
 }
 
 nav.flex-column {
@@ -110,7 +168,6 @@ nav.flex-column {
 
 .sidebar-nav {
 	border-right: 1px solid #e1e4e8 !important;
-	/*height: 100%;*/
 }
 
 .nav-item {
@@ -118,14 +175,14 @@ nav.flex-column {
 	white-space: nowrap;
 }
 
-.nav-item a {
-	color: hsla(0,0%,100%,.7) !important;
-}
-
-	.nav-item a:hover {
-		color: #ffffff !important;
-		background-color: #3F4448 !important;
+	.nav-item a {
+		color: hsla(0,0%,100%,.7) !important;
 	}
+
+		.nav-item a:hover {
+			color: #ffffff !important;
+			background-color: #3F4448 !important;
+		}
 
 .navbar-brand:hover {
 	color: hsla(0,0%,100%,.7) !important;
@@ -168,7 +225,7 @@ nav.flex-column {
 	width: 1ch;
 	height: .5ch;
 	animation: blinking 1s step-start infinite;
-	background-color: rgba(var(--bs-dark-rgb),var(--bs-bg-opacity))!important;
+	background-color: rgba(var(--bs-dark-rgb),var(--bs-bg-opacity)) !important;
 	position: absolute;
 	display: flex;
 	transform: translateY(-.5ch);

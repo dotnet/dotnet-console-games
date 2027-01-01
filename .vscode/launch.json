@@ -333,6 +333,16 @@
 			"stopAtEntry": false,
 		},
 		{
+			"name": "Rubiks Cube",
+			"type": "coreclr",
+			"request": "launch",
+			"preLaunchTask": "Build Rubiks Cube",
+			"program": "${workspaceFolder}/Projects/Rubiks Cube/bin/Debug/Rubiks Cube.dll",
+			"cwd": "${workspaceFolder}/Projects/Rubiks Cube/bin/Debug",
+			"console": "externalTerminal",
+			"stopAtEntry": false,
+		},
+		{
 			"name": "Yahtzee",
 			"type": "coreclr",
 			"request": "launch",
