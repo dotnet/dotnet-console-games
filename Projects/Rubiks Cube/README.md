@@ -45,7 +45,8 @@ Rubik's Cube is a 3x3x3 cube where you can rotate each face of the cube and thus
 
 ## Input
 
-- `1`, `2`, `3`, `4`, `5`, `6`: rotate that face
+- `1`, `2`, `3`, `4`, `5`, `6`: rotate that face clockwise
+- `shift` + (`1`, `2`, `3`, `4`, `5`, `6`): rotate that face counter-clockwise
 - `enter`: scramble the cube
 - `backspace`: return the cube to a solved state
 - `escape`: exit game

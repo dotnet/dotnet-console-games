@@ -13,16 +13,18 @@ on:
     #- 'CODE_OF_CONDUCT.md'
     #- '**.md'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   deployment:
     if: ${{ github.repository == 'dotnet/dotnet-console-games' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-dotnet@v3
+    - uses: actions/checkout@v4
+    - uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
     - name: publish website
       run: dotnet publish Projects/Website/Website.csproj --configuration Release
     - name: index.html base tag
@@ -34,6 +36,8 @@ jobs:
     - name: CODEOWNERS
       run: echo "* @ZacharyPatten" > Projects/Website/bin/Release/publish/wwwroot/CODEOWNERS
     - name: push to github-pages branch
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         cd Projects/Website/bin/Release/publish/wwwroot
         git init --initial-branch=github-pages
@@ -41,4 +45,4 @@ jobs:
         git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
         git add .
         git commit -m 'deploy to github-pages branch'
-        git push --force "https://${{ secrets.PERSONAL_ACCESS_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" github-pages:github-pages
+        git push --force "https://x-access-token:${{ GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" github-pages:github-pages
