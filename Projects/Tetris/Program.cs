@@ -615,25 +615,24 @@ void TetrominoFall()
 				continue;
 			}
 			char[] lineYC = field[yAfterFall + yCollision - 1].ToCharArray();
-			if (tetromino.X + xCollision < 0 || tetromino.X + xCollision > lineYC.Length)
+			if (tetromino.X + xCollision < 0 ||
+				tetromino.X + xCollision > lineYC.Length ||
+				lineYC[tetromino.X + xCollision] is ' ' or '│')
 			{
 				continue;
 			}
-			if (lineYC[tetromino.X + xCollision] is not ' ' or '│')
+			char[][] lastFrame = DrawLastFrame(yAfterFall);
+			for (int y = 0; y < lastFrame.Length; y++)
 			{
-				char[][] lastFrame = DrawLastFrame(yAfterFall);
-				for (int y = 0; y < lastFrame.Length; y++)
-				{
-					field[y] = new string(lastFrame[y]);
-				}
-				tetromino.X = initialX;
-				tetromino.Y = initialY;
-				tetromino.Shape = tetromino.Next;
-				tetromino.Next = tetrominos[Random.Shared.Next(0, tetrominos.Length)];
-				xCollision = tetromino.Shape[0].Length;
-				collision = true;
-				break;
+				field[y] = new string(lastFrame[y]);
 			}
+			tetromino.X = initialX;
+			tetromino.Y = initialY;
+			tetromino.Shape = tetromino.Next;
+			tetromino.Next = tetrominos[Random.Shared.Next(0, tetrominos.Length)];
+			xCollision = tetromino.Shape[0].Length;
+			collision = true;
+			break;
 		}
 		xCollision += 3;
 	}

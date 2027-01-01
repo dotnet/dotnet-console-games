@@ -705,6 +705,19 @@
             "problemMatcher": "$msCompile",
         },
         {
+            "label": "Build Rubiks Cube",
+            "command": "dotnet",
+            "type": "process",
+            "args":
+            [
+                "build",
+                "${workspaceFolder}/Projects/Rubiks Cube/Rubiks Cube.csproj",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary",
+            ],
+            "problemMatcher": "$msCompile",
+        },
+        {
             "label": "Build Solution",
             "command": "dotnet",
             "type": "process",

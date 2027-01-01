@@ -305,7 +305,7 @@ void RenderBoard()
 		render.Append("   ");
 		string count = columnTents[i].ToString(CultureInfo.InvariantCulture);
 		render.Append(count);
-		render.Append(new string(' ', boardIndexPixelWidth - (3 + count.Length)));
+		render.Append(' ', boardIndexPixelWidth - (3 + count.Length));
 	}
 	render.AppendLine();
 	Console.Write(render);
