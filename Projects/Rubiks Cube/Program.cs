@@ -23,9 +23,6 @@ DrawState:
 	Clear();
 	WriteLine("Rubik's Cube");
 	WriteLine();
-	Clear();
-	WriteLine("Rubik's Cube");
-	WriteLine();
 	WriteLine("          1");
 	WriteLine("          (top)");
 	Write("          "); WriteRow(0, 0); WriteLine();

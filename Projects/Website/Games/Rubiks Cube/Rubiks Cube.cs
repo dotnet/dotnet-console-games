@@ -33,9 +33,6 @@ public class Rubiks_Cube
 			await Console.Clear();
 			await Console.WriteLine("Rubik's Cube");
 			await Console.WriteLine();
-			await Console.Clear();
-			await Console.WriteLine("Rubik's Cube");
-			await Console.WriteLine();
 			await Console.WriteLine("          1");
 			await Console.WriteLine("          (top)");
 			await Console.Write("          "); await WriteRow(0, 0); await Console.WriteLine();
