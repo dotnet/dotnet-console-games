@@ -10,19 +10,19 @@
 	<img title="Go To Readme" alt="Go To Readme" src="https://raw.githubusercontent.com/dotnet/dotnet-console-games/main/.github/resources/readme-black.svg">
 </a>
 
-<div class="console-window text-center my-3" @onkeydown="@Console.OnKeyDown" tabindex="0">
+<div class="console-window text-center my-3" @onkeydown="@OnKeyDown" tabindex="0">
 	<div class="d-inline-block bg-dark text-light border p-2 text-start shadow padding-0">
 		<pre class="console">
 			<code>@Console.State</code>
 		</pre>
 	</div>
 	<div>
-		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.D1)">1</button>
-		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.D2)">2</button>
-		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.D3)">3</button>
-		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.D4)">4</button>
-		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.D5)">5</button>
-		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.D6)">6</button>
+		<button class="btn btn-primary" @onclick="e => Console.EnqueueInput(ConsoleKey.D1, shift: e.ShiftKey)">1</button>
+		<button class="btn btn-primary" @onclick="e => Console.EnqueueInput(ConsoleKey.D2, shift: e.ShiftKey)">2</button>
+		<button class="btn btn-primary" @onclick="e => Console.EnqueueInput(ConsoleKey.D3, shift: e.ShiftKey)">3</button>
+		<button class="btn btn-primary" @onclick="e => Console.EnqueueInput(ConsoleKey.D4, shift: e.ShiftKey)">4</button>
+		<button class="btn btn-primary" @onclick="e => Console.EnqueueInput(ConsoleKey.D5, shift: e.ShiftKey)">5</button>
+		<button class="btn btn-primary" @onclick="e => Console.EnqueueInput(ConsoleKey.D6, shift: e.ShiftKey)">6</button>
 		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.Backspace)">backspace</button>
 		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.Enter)   ">enter</button>
 		<button class="btn btn-primary" @onclick="() => Console.EnqueueInput(ConsoleKey.Escape)  ">escape</button>
@@ -49,6 +49,19 @@
 		//Console.WindowWidth = PLACEHOLDER;
 		//Console.WindowHeight = PLACEHOLDER;
 		Console.TriggerRefresh = StateHasChanged;
+	}
+
+	public void OnKeyDown(KeyboardEventArgs e)
+	{
+		// The digit keys are read by position (e.Code), as System.Console reads them. With
+		// [Shift] held, e.Key is the shifted character ("!" for [1] on a US keyboard), which
+		// Console.OnKeyDown ignores.
+		if (e.Code is "Digit1" or "Digit2" or "Digit3" or "Digit4" or "Digit5" or "Digit6")
+		{
+			Console.EnqueueInput(ConsoleKey.D1 + (e.Code[^1] - '1'), shift: e.ShiftKey);
+			return;
+		}
+		Console.OnKeyDown(e);
 	}
 
 	protected override void OnInitialized() => InvokeAsync(Game.Run);
